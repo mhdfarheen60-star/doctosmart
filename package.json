@@ -1,0 +1,26 @@
+{
+  "name": "patient-management-backend",
+  "version": "1.0.0",
+  "description": "Secure Express REST API backend that proxies the DoctoSmart patient list API for the React frontend.",
+  "private": true,
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/backend.test.js",
+    "inspect:api": "node scripts/inspectApi.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "morgan": "^1.12.1"
+  }
+}
