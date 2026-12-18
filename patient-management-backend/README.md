@@ -54,8 +54,7 @@ patient-management-backend/
 │   └── app.js                 # Express app (security, CORS, limiter, routes)
 ├── tests/
 │   └── backend.test.js        # Automated API tests (local stub upstream)
-├── .env                       # Local secrets — NEVER commit
-├── .env.example
+├── .env                       # Local secrets — NEVER commit (not in the repo)
 ├── .gitignore
 ├── package.json
 ├── README.md
@@ -76,11 +75,17 @@ npm install
 
 ## 3. Environment configuration
 
-Copy `.env.example` to `.env` and fill in the password supplied in the
-practical test document:
+Create a `.env` file in this folder (it is gitignored and is **not** part of the
+repository) and fill in the password supplied in the practical test document:
 
 ```bash
-cp .env.example .env
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+EXTERNAL_API_URL=https://demo.lupinary.com/api/patients
+API_USERNAME=doctosmarttest
+API_PASSWORD=your_api_password_here
+EXTERNAL_API_TIMEOUT_MS=10000
 ```
 
 | Variable | Required | Default | Description |
@@ -334,7 +339,7 @@ The React + Vite frontend in the parent folder calls only this backend:
 GET http://localhost:5000/api/patients?user_id=1&clinic_id=1&page_no=0
 ```
 
-Configuration in the frontend (`.env.local` or `.env.example`):
+Configuration in the frontend (`.env.local`):
 
 ```bash
 VITE_API_BASE_URL=http://localhost:5000
@@ -354,7 +359,7 @@ Steps:
 | Symptom | Cause / fix |
 |---|---|
 | `502 ... Expected JSON but received HTML` | The external host (`demo.lupinary.com`) is returning its hosting provider's "Account Suspended" page. Nothing to fix in this backend; the provider must reactivate the account or supply a working URL in `.env` (`EXTERNAL_API_URL`). |
-| `Invalid environment configuration: missing required variable ...` | `.env` is missing a required value. Copy `.env.example` to `.env` and fill it in. |
+| `Invalid environment configuration: missing required variable ...` | `.env` is missing a required value. Create `patient-management-backend/.env` with the variables listed in §3. |
 | `EADDRINUSE: address already in use ::5000` | Another process is using port 5000. Stop it or change `PORT` in `.env`. |
 | Browser shows CORS error | Ensure the frontend URL matches `CLIENT_URL` in `.env` (scheme + host + port) and restart the backend after changing it. |
 | `429 Too many requests` | Rate limit (100 requests / 15 min per IP). Wait for the window to reset or restart the server during development. |

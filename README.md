@@ -27,7 +27,6 @@ A full-stack solution for the DoctoSmart React practical test:
 │   ├── tests/backend.test.js
 │   ├── scripts/inspectApi.js
 │   ├── server.js
-│   ├── .env.example
 │   └── README.md                 # Full backend documentation
 ├── index.html
 ├── package.json
@@ -41,11 +40,22 @@ A full-stack solution for the DoctoSmart React practical test:
 ```bash
 cd patient-management-backend
 npm install
-cp .env.example .env             # add the API password from the test document
 npm start
 ```
 
-Environment variables are documented in [`patient-management-backend/README.md`](patient-management-backend/README.md). `.env` is gitignored and is the **only** place the external API credentials live.
+Before starting, create `patient-management-backend/.env` (it is gitignored) with:
+
+```bash
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+EXTERNAL_API_URL=https://demo.lupinary.com/api/patients
+API_USERNAME=doctosmarttest
+API_PASSWORD=your_api_password_here
+EXTERNAL_API_TIMEOUT_MS=10000
+```
+
+Environment variables are documented in [`patient-management-backend/README.md`](patient-management-backend/README.md). `.env` is gitignored and is the **only** place the external API credentials live. No `.env` file is committed to this repository.
 
 ### 2. Frontend (http://localhost:5173)
 
@@ -54,7 +64,7 @@ npm install
 npm run dev
 ```
 
-Optionally copy `.env.example` to `.env.local` and set:
+Optionally create `.env.local` (gitignored) to point at a different backend:
 
 ```bash
 VITE_API_BASE_URL=http://localhost:5000
